@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: A second ECG
+message: Please cite this repository and the datasets it draws on.
+type: software
+authors:
+  - given-names: Muhammad Allam
+    family-names: Rafi
+repository-code: https://github.com/sharing-123/second-ecg
+url: https://sharing-123.github.io/second-ecg/
+license: MIT
+version: 1.0.0
+date-released: 2026-12-25
+keywords: [electrocardiography, ECG age, repeatability, regression dilution, mortality]
