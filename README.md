@@ -122,7 +122,7 @@ A patient must survive to have a second ECG. Counting that time would make a rep
 
 ## Where it falls short
 
-Mortality was studied in one country and has not been confirmed in another. The plan was fixed before the external data were opened, but it was not registered publicly in advance, and a pilot in CODE-15% came first. We do not know why the second ECGs were taken. Hypertension, diabetes, smoking and treatment are missing from the open data, and recording dates are missing from CODE-15%.
+Mortality was studied in one country and has not been confirmed in another. The plan was fixed before the external data were opened, but it was not registered publicly in advance, and a pilot in CODE-15% came first. The plan was [registered retrospectively on OSF](https://doi.org/10.17605/OSF.IO/YBX4N) after the analysis was complete. We do not know why the second ECGs were taken. Hypertension, diabetes, smoking and treatment are missing from the open data, and recording dates are missing from CODE-15%.
 
 One network was studied, and another may repeat better. The study does not show that acting on a confirmed label helps anybody. Nothing here is medical advice.
 
