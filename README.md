@@ -135,7 +135,7 @@ One network was studied, and another may repeat better. The study does not show 
 
 ## Data and licences
 
-The code is under the [MIT licence](LICENSE). The tables in [data](data) are derived from open, de-identified datasets and keep the terms of their sources.
+The code is under the [MIT licence](LICENSE). The tables in [data](data) are derived from open, de-identified datasets and keep the terms of their sources. Version 1.0.0 is archived on Zenodo at [doi:10.5281/zenodo.25681345](https://doi.org/10.5281/zenodo.25681345).
 
 | Table | Source | Licence |
 |---|---|---|

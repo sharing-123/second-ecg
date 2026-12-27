@@ -221,7 +221,7 @@ md(f"""{film("heart", "Everybody in the mortality analysis gathered into a heart
 
 ## 9. What these data cannot tell you
 
-Mortality was studied in one country and awaits confirmation in another. The analysis plan was fixed before the external data were opened, but it was not registered publicly and followed a pilot in CODE-15%. Nobody knows why the second ECGs were taken, and hypertension, diabetes, smoking and treatment are not in the open data. One model was studied, and others may repeat better.
+Mortality was studied in one country and awaits confirmation in another. The analysis plan was fixed before the external data were opened, but it followed a pilot in CODE-15% and was [registered on OSF](https://doi.org/10.17605/OSF.IO/YBX4N) only retrospectively, after the analysis was complete. Nobody knows why the second ECGs were taken, and hypertension, diabetes, smoking and treatment are not in the open data. One model was studied, and others may repeat better.
 
 Nothing here is medical advice, and an ECG age should not guide the care of a patient by itself.
 

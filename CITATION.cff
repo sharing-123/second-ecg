@@ -9,5 +9,6 @@ repository-code: https://github.com/sharing-123/second-ecg
 url: https://sharing-123.github.io/second-ecg/
 license: MIT
 version: 1.0.0
+doi: 10.5281/zenodo.25681345
 date-released: 2026-12-25
 keywords: [electrocardiography, ECG age, repeatability, regression dilution, mortality]
