@@ -2,6 +2,9 @@
 
 Every estimate in the paper that rests on paired ECG ages can be recomputed with the functions below.
 They need numpy and pandas only, and each takes plain arrays, so they work on your own recordings too.
+
+OLDER is the threshold of Lima et al. 2021, in years above chronological age. RETEST holds the intercept and slope
+of the retest curve, which were frozen before the external data were opened.
 """
 
 from math import erfc, sqrt
@@ -10,8 +13,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-OLDER = 8  # years above chronological age, the threshold of Lima et al. 2021
-RETEST = (-1.8812612456951385, 0.1679894036253837)  # frozen before the external data were opened
+__version__ = "1.0.0"
+
+OLDER = 8
+RETEST = (-1.8812612456951385, 0.1679894036253837)
 DATA = Path(__file__).resolve().parent / "data"
 
 
@@ -115,4 +120,4 @@ def standardized_mortality(cohort, years, threshold=OLDER):
         {name: [np.mean(1 - np.exp(-h * others * np.exp(shift))) for h in steps]
          for name, shift in (("neither", 0), ("one", beta[0]), ("both", beta[1]))},
         index=pd.Index(years, name="years"),
-    )  # fmt: skip
+    )

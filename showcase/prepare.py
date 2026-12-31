@@ -43,7 +43,6 @@ for source, name in (("internal", "code"), ("eksternal", "external"), ("posthoc"
     (OUT / "published").mkdir(exist_ok=True)
     (OUT / "published" / f"{name}.json").write_text(json.dumps(json.loads((result / f"{source}.json").read_text()), indent=1), newline="\n")
 
-# One pair of real recordings, both annotated as normal and free of noise, thinned to 125 Hz for plotting.
 trace = {}
 for r in (6399, 6415):
     x, h = wfdb.rdsamp(str(Path(".cache/raw") / f"{r:05d}_hr"))

@@ -8,6 +8,7 @@
   <a href="https://colab.research.google.com/github/sharing-123/second-ecg/blob/main/second_ecg.ipynb"><img src="https://img.shields.io/badge/Open_in-Colab-e6bd6c?style=for-the-badge&labelColor=0b1228&logo=googlecolab&logoColor=e6bd6c" alt="Open the notebook in Colab"></a>
   <a href="https://sharing-123.github.io/second-ecg/"><img src="https://img.shields.io/badge/Live-3D_page-e6bd6c?style=for-the-badge&labelColor=0b1228" alt="Live 3D page"></a>
   <a href="https://github.com/sharing-123/second-ecg/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/sharing-123/second-ecg/ci.yml?branch=main&style=for-the-badge&label=Results_reproduced&labelColor=0b1228&color=4f7dff" alt="Whether the published results are reproduced"></a>
+  <a href="https://pypi.org/project/second-ecg/"><img src="https://img.shields.io/pypi/v/second-ecg?style=for-the-badge&label=PyPI&labelColor=0b1228&color=e6bd6c" alt="Version on PyPI"></a>
   <a href="#data-and-licences"><img src="https://img.shields.io/badge/Data-open-4f7dff?style=for-the-badge&labelColor=0b1228" alt="Open data"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-4f7dff?style=for-the-badge&labelColor=0b1228" alt="Code under the MIT licence"></a>
 </p>
@@ -73,12 +74,10 @@ Among 21,075 patients, 813 of whom died, the hazard ratio for the label on both 
 
 ## Run it yourself
 
-The [notebook](https://colab.research.google.com/github/sharing-123/second-ecg/blob/main/second_ecg.ipynb) opens in your browser, shows every step with its output, and has a cell for your own recordings. To work on your own machine you need Python 3.11 or later.
+The [notebook](https://colab.research.google.com/github/sharing-123/second-ecg/blob/main/second_ecg.ipynb) opens in your browser, shows every step with its output, and has a cell for your own recordings. To work on your own machine you need Python 3.11 or later. The package contains the functions and the paired readings.
 
 ```bash
-git clone https://github.com/sharing-123/second-ecg
-cd second-ecg
-pip install -r requirements.txt
+pip install second-ecg
 ```
 
 ```python
@@ -90,7 +89,7 @@ ecg.reproduced(pairs.gap_first, pairs.gap_second)  # 0.761
 ecg.mortality(ecg.load("code_landmark"))  # hazard ratios for one and for both labels
 ```
 
-`python -m pytest` recomputes the main results and compares them with the published ones. The same comparison runs on GitHub after every change, and a test fails when this page disagrees with the results.
+A clone of the repository adds the frozen scripts and the tests. After `pip install -r requirements.txt`, `python -m pytest` recomputes the main results and compares them with the published ones. The same comparison runs on GitHub after every change, and a test fails when this page disagrees with the results.
 
 | Where | What |
 |---|---|

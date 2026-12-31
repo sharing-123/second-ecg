@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -41,3 +42,26 @@ jobs:
       - run: uv venv
       - run: uv pip install -r requirements.txt nbclient nbformat ipykernel
       - run: uv run --no-project python showcase/notebook.py
+
+  package:
+    name: Build and try the wheel
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - name: Ask the installed wheel for the main result
+        run: |
+          uv venv /tmp/try
+          uv pip install --python /tmp/try dist/*.whl
+          cd /tmp
+          /tmp/try/bin/python -c "import second_ecg as s; p = s.load('ptbxl_pairs').query('days_apart <= 30'); r = s.repeatability(p.gap_first, p.gap_second); print(r); assert round(r['repeatability'], 1) == 15.0; t = s.mortality(s.load('code_landmark')); print(t); assert round(t.hazard_ratio['both vs one'], 2) == 1.64; [s.load(n) for n in ('code_pairs', 'mimic_pairs', 'example_lead_ii')]"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error

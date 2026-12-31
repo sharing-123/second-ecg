@@ -1,7 +1,59 @@
-[tool.pytest.ini_options]
-pythonpath = ["."]
-testpaths = ["tests"]
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
 
-[tool.ruff]
-line-length = 180
-extend-exclude = ["analysis/frozen", "*.ipynb"]
+[project]
+name = "second-ecg"
+version = "1.0.0"
+description = "Repeatability of ECG age and the prognostic value of a second recording"
+dynamic = ["readme"]
+requires-python = ">=3.11"
+license = "MIT AND CC-BY-4.0 AND ODbL-1.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Muhammad Allam Rafi" }]
+keywords = ["electrocardiography", "ECG age", "repeatability", "regression dilution", "mortality"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = ["numpy>=1.26", "pandas>=2.2"]
+
+[project.urls]
+Homepage = "https://sharing-123.github.io/second-ecg/"
+Source = "https://github.com/sharing-123/second-ecg"
+Changelog = "https://github.com/sharing-123/second-ecg/blob/main/CHANGELOG.md"
+Registration = "https://osf.io/ybx4n"
+Archive = "https://doi.org/10.5281/zenodo.25681345"
+
+[tool.hatch.build.targets.wheel.force-include]
+"second_ecg.py" = "second_ecg/__init__.py"
+"data/code_pairs.csv" = "second_ecg/data/code_pairs.csv"
+"data/code_landmark.csv" = "second_ecg/data/code_landmark.csv"
+"data/ptbxl_pairs.csv" = "second_ecg/data/ptbxl_pairs.csv"
+"data/mimic_pairs.csv" = "second_ecg/data/mimic_pairs.csv"
+"data/example_lead_ii.csv" = "second_ecg/data/example_lead_ii.csv"
+
+[tool.hatch.build.targets.sdist]
+include = ["/second_ecg.py", "/data", "/tests", "/analysis", "/README.md", "/CHANGELOG.md", "/LICENSE", "/CITATION.cff"]
+
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?s)```mermaid.*?```\n\n'
+replacement = ""
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = 'assets/(\w+)\.webp'
+replacement = 'assets/pypi/\1.jpg'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src|srcset)="(assets/[^"]+)"'
+replacement = '\1="https://raw.githubusercontent.com/sharing-123/second-ecg/main/\2"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(href="|\]\()(?!https?:|#|mailto:)([^")]+)'
+replacement = '\1https://github.com/sharing-123/second-ecg/blob/main/\2'
+
