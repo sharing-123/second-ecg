@@ -57,3 +57,10 @@ replacement = '\1="https://raw.githubusercontent.com/sharing-123/second-ecg/main
 pattern = '(href="|\]\()(?!https?:|#|mailto:)([^")]+)'
 replacement = '\1https://github.com/sharing-123/second-ecg/blob/main/\2'
 
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 180
+extend-exclude = ["analysis/frozen", "*.ipynb"]
